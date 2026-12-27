@@ -40,12 +40,8 @@ jobs:
             target/failsafe-reports/
           retention-days: 7
 
-  docker:
-    name: Docker image build
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
+      - name: Stage the verified jar
+        run: install -D target/workflow-tracker-0.0.1-SNAPSHOT.jar target/image-context/workspace/target/workflow-tracker-0.0.1-SNAPSHOT.jar
 
       - uses: docker/setup-buildx-action@v3
 
@@ -53,6 +49,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          build-contexts: build=target/image-context
           push: false
           tags: workflow-tracker:ci
           cache-from: type=gha
