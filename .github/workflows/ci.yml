@@ -28,7 +28,7 @@ jobs:
 
       # Runs unit tests (surefire) and Testcontainers integration tests (failsafe).
       - name: Run tests
-        run: ./mvnw -B verify -Pintegration -DforkCount=2
+        run: ./mvnw -B verify -Pintegration
 
       - name: Upload test reports
         if: failure()
