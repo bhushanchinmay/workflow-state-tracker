@@ -8,10 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.containers.KafkaContainer;
+import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -44,7 +45,7 @@ class OutboxKafkaIntegrationTest {
 
     @Container
     static final KafkaContainer KAFKA = new KafkaContainer(
-            DockerImageName.parse("confluentinc/cp-kafka:7.6.1"));
+            DockerImageName.parse("apache/kafka-native:3.9.1"));
 
     @Autowired
     private MockMvc mockMvc;
@@ -64,6 +65,7 @@ class OutboxKafkaIntegrationTest {
     }
 
     @Test
+    @DirtiesContext // Shut down the publisher before Testcontainers stops Kafka.
     void publishesWorkflowCompletionAfterTheTerminalStateIsStored() throws Exception {
         String response = mockMvc.perform(post("/api/v1/workflows")
                         .contentType(APPLICATION_JSON)
