@@ -103,6 +103,8 @@ Each expected service has its own acknowledgement row. This makes missing servic
 
 Acknowledgement and failure operations lock the workflow row inside a transaction. This prevents a late acknowledgement and the overdue scheduler from changing the same workflow at the same time.
 
+The lock query reads only the workflow row. Acknowledgements load after the lock is held, so a request that waited sees the latest replies. `WorkflowConcurrencyIntegrationTest` forces requests to overlap and checks this.
+
 Terminal workflow changes create an outbox row in the same transaction as the workflow update. A publisher claims rows with a database lease, sends them to Kafka, and marks them published after Kafka confirms the send.
 
 Kafka delivery is at least once. If the application stops after Kafka accepts a message but before the database update, the message can be sent again. Consumers must use the stable outbox event ID for idempotency.

@@ -20,16 +20,16 @@ public interface WorkflowRepository extends JpaRepository<Workflow, UUID> {
     @EntityGraph(attributePaths = "acknowledgements")
     Optional<Workflow> findWithAcknowledgementsById(UUID id);
 
+    // No entity graph: with a joined collection Hibernate reads first and locks afterwards, so a waiter keeps stale data.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @EntityGraph(attributePaths = "acknowledgements")
     @Query("select w from Workflow w where w.id = :id")
     Optional<Workflow> findByIdForUpdate(@Param("id") UUID id);
 
     @EntityGraph(attributePaths = "acknowledgements")
     List<Workflow> findByStatusOrderByCreatedAtAsc(WorkflowStatus status);
 
+    // No entity graph: a joined collection also moves the batch limit into memory, which locks every overdue row.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @EntityGraph(attributePaths = "acknowledgements")
     @Query("select w from Workflow w where w.status = :status and w.ackDeadline <= :now")
     List<Workflow> findOverdueForUpdate(@Param("status") WorkflowStatus status,
                                         @Param("now") Instant now,
