@@ -13,7 +13,7 @@
 - [ ] RFC 9457 error model
 - [ ] Authentication and service identity checks
 - [x] Actuator health and Prometheus endpoint configuration
-- [x] Request-correlated structured logging and custom workflow metrics
+- [x] Request-correlated logging and custom workflow metrics
 - [x] Containerized local environment
 - [x] PostgreSQL and Kafka integration tests
 - [x] CI runs all tests and builds the image

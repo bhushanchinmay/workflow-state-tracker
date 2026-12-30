@@ -20,6 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Fails if a Compose image is missing or a service cannot become healthy.
+      - name: Start Compose dependencies
+        run: |
+          docker compose up --wait --wait-timeout 120 postgres kafka
+          docker compose down -v
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

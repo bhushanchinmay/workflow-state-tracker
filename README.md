@@ -24,7 +24,7 @@ Java 17, Spring Boot 3.4, Spring Data JPA, PostgreSQL, Flyway, Kafka, Docker, an
 
 ## Run the full stack
 
-Requirements: Java 17+, Maven 3.9+, Docker Desktop, and Docker Compose.
+Requirements: Docker with Docker Compose.
 
 ```bash
 docker compose up --build
@@ -50,11 +50,11 @@ PostgreSQL and Kafka data are stored in named Docker volumes. Remove the volumes
 
 ## Run without Kafka
 
-This starts PostgreSQL and runs the application from Maven. The outbox publisher stays disabled.
+This needs Java 17+. It starts PostgreSQL and runs the application with the Maven wrapper. The outbox publisher stays disabled.
 
 ```bash
 docker compose up -d postgres
-WORKFLOW_OUTBOX_PUBLISHER_ENABLED=false mvn spring-boot:run
+WORKFLOW_OUTBOX_PUBLISHER_ENABLED=false ./mvnw spring-boot:run
 ```
 
 ## Try the API
@@ -111,16 +111,16 @@ Kafka delivery is at least once. If the application stops after Kafka accepts a 
 
 ## Tests
 
-Fast unit tests run without Docker:
+The tests need Java 17+. Fast unit tests run without Docker:
 
 ```bash
-mvn test
+./mvnw test
 ```
 
 PostgreSQL and Kafka integration tests use Testcontainers:
 
 ```bash
-mvn verify -Pintegration
+./mvnw verify -Pintegration
 ```
 
 GitHub Actions runs both suites and builds the Docker image on every pull request and on pushes to `master` (see `.github/workflows/ci.yml`).
