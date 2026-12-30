@@ -2,7 +2,7 @@
 
 A Spring Boot service that tracks asynchronous workflow events and acknowledgements from downstream services.
 
-## What this project demonstrates
+## Features
 
 - PostgreSQL persistence with Flyway migrations.
 - Transaction-safe acknowledgement updates.
