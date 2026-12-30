@@ -1,4 +1,4 @@
-# Portfolio Roadmap
+# Roadmap
 
 - [x] Spring Boot project foundation
 - [x] PostgreSQL schema and migrations
@@ -16,5 +16,6 @@
 - [x] Request-correlated structured logging and custom workflow metrics
 - [x] Containerized local environment
 - [x] PostgreSQL and Kafka integration tests
-- [ ] CI quality gates
-- [ ] Concurrency, end-to-end, and load tests
+- [x] CI runs all tests and builds the image
+- [x] Concurrency tests for acknowledgements and overdue failures
+- [ ] End-to-end and load tests
